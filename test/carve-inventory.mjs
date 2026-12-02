@@ -44,6 +44,12 @@ const cases = [
     // A block use takes no attribute line (C2-B-096, carve#6896).
     ['C2-B-096', '{.x}\n{{ $name }}\n', ['template-variable'], ['attr']],
     ['C2-B-096-inline', '{.x}\n{{ $name }} tail\n', ['attr', 'template-variable'], []],
+    // Leaf extension line and the 1 December extension name rules (carve#7274, carve#7271).
+    ['C2-B-238', '::youtube[dQw4w9WgXcQ]{title="T" width=640}\n', ['function', 'attr'], []],
+    ['C2-B-119', ':::note\nBody.\n:::\n', ['keyword'], []],
+    ['C2-I-129', 'std::vec[0]\n', [], ['function']],
+    ['C2-I-094', 'x :a-[x] y\n', [], ['function']],
+    ['C2-B-typed-meta', 'Text.\n\n---yaml\nauthor: Ada\n---\n', ['meta'], []],
 ]
 
 for (const [id, input, required, absent] of cases) {
