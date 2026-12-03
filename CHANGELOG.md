@@ -6,9 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+Carve highlighting follows Carve 0.2. This release drops the Carve 0.1 grammar.
+
 ### Breaking
 
-- Replace the 0.1 `carve` grammar with the 0.2 grammar, remove `carve2` and its tests, and pin carve-grammars `ff1d0f0d`.
+- The `carve` language, the root entry, `carve.mjs` and the `carve.js` UMD file now highlight Carve 0.2 source; the Carve 0.1 grammar is removed (#57, #58).
+
+### Improvements
+
+- Snippet definitions (`{$name}: value`) and uses (`{{ $name }}`) are highlighted (#65).
+- Leaf extension lines (`::youtube[ID]{width=640}`) and glued div names (`:::note`) are highlighted (#66).
 
 ## [0.1.9] - 2026-11-12
 
