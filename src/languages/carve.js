@@ -1,10 +1,8 @@
 // GENERATED FILE - DO NOT EDIT.
 //
-// Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
+// Vendored verbatim from @markup-carve/carve-grammars@0.2.0
 // (highlightjs/carve.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: 39ab02755c327ed21eaf00dbd85abde47859664a
-// Upstream package version: 0.1.24
 /** Carve 0.2 highlight.js grammar. */
 
 function adaptGrammar(grammar, hljs) {
@@ -1859,25 +1857,26 @@ function isolateResumeMatchers(mode) {
      * carve-grammars#307, under the same cause: a fold was recorded onto a rule
      * that cannot fire for the construct.
      *
-     * ONE MODE FOR BOTH FORMS. The reference label is `[^\]\n]{0,512}`, and
-     * the `{0,512}` accepts the EMPTY label, so the collapsed spelling is this
+     * ONE MODE FOR BOTH FORMS. The reference label permits soft breaks, and
+     * the `{0,512}` bound accepts the EMPTY label, so the collapsed spelling is this
      * rule with nothing between its second pair of brackets - the fold
      * carve-grammars#318 recorded for vim-carve and sublime-carve, and the one
      * REFERENCE_LINK below already makes for the collapsed reference LINK. The
      * alt text may be empty as well (`![][r]` is an image, where `[][r]` is not
      * a link), so it takes BRACKET_TEXT rather than the non-empty body.
      */
+    const REFERENCE_LABEL = '(?:[^\\] \\t\\r\\n]|[ \\t](?!%%)|\\r?\\n(?![ \\t]*(?:\\r?\\n|$|`{3,}|:{3,}|%{3,}|%%|\\*{3,}[ \\t]*(?:\\r?\\n|$)|\\|[^\\r\\n]*\\|(?:\\{[^{}\\r\\n]*\\})?(?:[ \\t]+%%[^\\r\\n]*)?[ \\t]*(?:\\r?\\n|$)))){0,512}';
     const REFERENCE_IMAGE = {
         className: 'link',
-        begin: new RegExp('!\\[' + BRACKET_TEXT + '\\]\\[(?![ \\t]+\\]|\\^)[^\\]\\n]{0,512}\\](\\{[^}]+\\})?'),
+        begin: new RegExp('!\\[' + BRACKET_TEXT + '\\]\\[(?![ \\t]+\\]|\\^|@)' + REFERENCE_LABEL + '\\](\\{[^}]+\\})?'),
         relevance: 5,
     };
 
     // Reference links: [text][ref] with optional trailing attributes
     const REFERENCE_LINK = {
         className: 'link',
-        begin: new RegExp('\\[(?=' + BRACKET_TEXT_NONEMPTY + '\\]\\[(?![ \\t\\n]+\\]|\\^)[^\\]]*\\])'),
-        end: /\]\[[^\]]*\](?:\{[^}]+\})?/,
+        begin: new RegExp('\\[(?=' + BRACKET_TEXT_NONEMPTY + '\\]\\[(?![ \\t\\n]+\\]|\\^|@)' + REFERENCE_LABEL + '\\])'),
+        end: new RegExp('\\]\\[(?![ \\t\\n]+\\]|\\^|@)' + REFERENCE_LABEL + '\\](?:\\{[^}]+\\})?'),
         relevance: 5,
     };
 

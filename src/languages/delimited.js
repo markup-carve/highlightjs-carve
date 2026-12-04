@@ -1,10 +1,8 @@
 // GENERATED FILE - DO NOT EDIT.
 //
-// Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
+// Vendored verbatim from @markup-carve/carve-grammars@0.2.0
 // (highlightjs/delimited.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: 39ab02755c327ed21eaf00dbd85abde47859664a
-// Upstream package version: 0.1.24
 (function (root, factory) {
     var delimited = factory();
     if (typeof module === 'object' && module.exports) module.exports = delimited;
