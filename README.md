@@ -1,13 +1,35 @@
 # highlightjs-carve
 
-Carve 0.2 syntax highlighting for highlight.js. The `carve` language also serves `.crv` source.
+[![CI](https://github.com/markup-carve/highlightjs-carve/actions/workflows/ci.yml/badge.svg)](https://github.com/markup-carve/highlightjs-carve/actions/workflows/ci.yml)
+
+This package adds Carve syntax highlighting to [highlight.js](https://highlightjs.org/) for apps that display Carve documents or `.crv` source. See the [Carve documentation](https://markup-carve.github.io/carve/).
+
+## Install
+
+Requires highlight.js 11.
+
+```sh
+npm install highlight.js highlightjs-carve
+```
+
+## Usage
 
 ```js
 import hljs from 'highlight.js'
 import carve from 'highlightjs-carve'
 
 hljs.registerLanguage('carve', carve)
+const source = '# Heading /italic/'
 const { value } = hljs.highlight(source, { language: 'carve' })
 ```
 
-The root entry and `carve.mjs` expose the 0.2 definition. The `carve.js` UMD entry supports classic scripts. Register the package's `csv` and `tsv` exports to color delimited fence bodies. The grammar comes from the `@markup-carve/carve-grammars` dependency in `package.json`.
+The root entry and `carve.mjs` expose the Carve 0.2 definition. The `carve.js` UMD entry supports classic scripts. Register the package's `csv` and `tsv` exports to color delimited fence bodies. The grammar comes from the `@markup-carve/carve-grammars` dependency in `package.json`.
+
+## Documentation
+
+- [Carve documentation](https://markup-carve.github.io/carve/)
+- [Development guide](docs/development.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
