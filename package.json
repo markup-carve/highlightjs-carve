@@ -1,6 +1,6 @@
 {
   "name": "highlightjs-carve",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "description": "Carve markup language definition for highlight.js",
   "type": "module",
   "main": "src/index.js",
@@ -52,6 +52,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#39ab02755c327ed21eaf00dbd85abde47859664a"
+    "@markup-carve/carve-grammars": "0.2.0"
   }
 }

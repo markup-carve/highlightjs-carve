@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 Carve highlighting follows Carve 0.2. This release drops the Carve 0.1 grammar.
 
 ### Breaking
@@ -16,6 +18,9 @@ Carve highlighting follows Carve 0.2. This release drops the Carve 0.1 grammar.
 
 - Snippet definitions (`{$name}: value`) and uses (`{{ $name }}`) are highlighted (#65).
 - Leaf extension lines (`::youtube[ID]{width=640}`) and glued div names (`:::note`) are highlighted (#66).
+
+**Full Changelog**: https://github.com/markup-carve/highlightjs-carve/compare/0.1.9...0.2.0
+
 
 ## [0.1.9] - 2026-11-12
 
