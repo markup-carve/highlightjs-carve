@@ -1,6 +1,8 @@
 # highlightjs-carve
 
 [![CI](https://github.com/markup-carve/highlightjs-carve/actions/workflows/ci.yml/badge.svg)](https://github.com/markup-carve/highlightjs-carve/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/highlightjs-carve)](https://www.npmjs.com/package/highlightjs-carve)
+[![License](https://img.shields.io/github/license/markup-carve/highlightjs-carve)](LICENSE)
 
 This package adds Carve syntax highlighting to [highlight.js](https://highlightjs.org/) for apps that display Carve documents or `.crv` source. See the [Carve documentation](https://markup-carve.github.io/carve/).
 
