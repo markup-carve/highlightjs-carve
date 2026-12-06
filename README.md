@@ -29,7 +29,3 @@ The root entry and `carve.mjs` expose the Carve 0.2 definition. The `carve.js` U
 
 - [Carve documentation](https://markup-carve.github.io/carve/)
 - [Development guide](docs/development.md)
-
-## License
-
-MIT. See [LICENSE](LICENSE).
