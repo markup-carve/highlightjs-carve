@@ -31,6 +31,7 @@ for (const [source, expected] of [
 }
 for (const [source, run] of [
     ['a >-- b', '--'], ['a=-- b', '--'], ['a >---- b', '----'], ['a <---- b', '----'],
+    ['a --< b', '--'], ['a -->- b', '-->'], ['a --! b', '--'],
     ['a--=b', '--'], ['a---=b', '---'], ['a-->!b', '-->'], ['a!-->b', '-->'], ['a<--!b', '<--'],
 ]) {
     const html = hljs.highlight(source, { language: 'carve' }).value
@@ -40,4 +41,5 @@ for (const source of ['>no space\n+', '-\titem\n+']) {
     const html = hljs.highlight(source, { language: 'carve' }).value
     assert.ok(!html.includes('<span class="hljs-punctuation">+</span>'), source)
 }
-console.log('20 exact operator runs and exclusions plus 10 closer cases plus 9 dash and arrow cases and 2 invalid plus hosts passed')
+assert.deepEqual(operators('-------->'), [], 'long invalid shaft stays plain')
+console.log('20 exact operator runs and exclusions plus 10 closer cases plus 12 dash and arrow cases and 2 invalid plus hosts passed')
