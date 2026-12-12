@@ -52,6 +52,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#bc7f1c5a"
+    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#6aa1d4ada214239b1a691548ae43a895a0884867"
   }
 }

@@ -20,4 +20,13 @@ for (const source of ['{=a -->=} tail', '{=x<=>=} tail', '{=x----=} tail', '{-x-
     const html = hljs.highlight(source, { language: 'carve' }).value
     assert.match(html, /<\/span> tail$/, source)
 }
-console.log('20 exact operator runs and exclusions plus 5 closer cases passed')
+for (const [source, expected] of [
+    ['{-a <=---} tail', '<span class="hljs-literal">&lt;=</span><span class="hljs-literal">--</span>-}</span> tail'],
+    ['{=a <=--=} tail', '<span class="hljs-literal">&lt;=</span><span class="hljs-literal">--</span>=}</span> tail'],
+    ['{-x !=--}', '<span class="hljs-literal">!=</span>--}'],
+    ['{=x !=-=}', '<span class="hljs-literal">!=</span>-=}'],
+    ['a <---} b', '<span class="hljs-literal">&lt;---</span>} b'],
+]) {
+    assert.ok(hljs.highlight(source, { language: 'carve' }).value.includes(expected), source)
+}
+console.log('20 exact operator runs and exclusions plus 10 closer cases passed')
