@@ -1,10 +1,8 @@
 // GENERATED FILE - DO NOT EDIT.
 //
-// Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
+// Vendored verbatim from @markup-carve/carve-grammars@0.2.2
 // (highlightjs/carve.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: ca810c3c73dec08d0b80e8309bdb1743cf136a22
-// Upstream package version: 0.2.2
 /** Carve 0.2 highlight.js grammar. */
 
 function adaptGrammar(grammar, hljs) {

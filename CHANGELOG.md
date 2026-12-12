@@ -10,7 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixes
 
-- Highlight the exact Carve 0.2.1 arrows and comparison signs with the updated upstream grammar.
+- Highlight Carve 0.2.1 arrows and comparison signs next to braced span closers (#74).
+- Keep mixed operator runs and smart dashes scoped before adjacent punctuation (#75).
+- Keep exact arrows scoped before another angle bracket (#76).
 
 ## [0.2.0] - 2026-12-04
 
