@@ -3,7 +3,7 @@
 // Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
 // (highlightjs/carve.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: fd485ade
+// Source revision: bc7f1c5a
 // Upstream package version: 0.2.2
 /** Carve 0.2 highlight.js grammar. */
 
@@ -4519,6 +4519,7 @@ function isolateResumeMatchers(mode) {
             ESCAPE, CRITIC_COMMENT, DELIMITED_COMMENT, ...unscoped,
             ...(mode === DELETE ? [
                 { className: 'literal', begin: /(?<![-<>=!])(?:<--->|<-->|<---|<--|--->|-->|<===>|<==>|<===|<==|===>|==>)(?=-\})/, relevance: 0 },
+                { className: 'literal', begin: /(?<![<>=!])(?:!=|<=|>=)(?=-\})/, relevance: 0 },
                 { begin: /(?<![-<>=!])(?=[-<>=!]*[<>=!])[-<>=!]{2,}(?=-\})/, relevance: 0 },
                 { begin: /-(?=-\})/, relevance: 0 },
             ] : []),
@@ -4549,8 +4550,9 @@ function isolateResumeMatchers(mode) {
         begin: /(?<!-)(?:(?<![<>=!])|(?<=\{=))(?:!=|<=|>=)(?==\})/,
         relevance: 0,
     };
-    const invalidAtHighlightCloser = { begin: /(?<![-<>=!])(?=[-<>=!]*[<>=!])[-<>=!]{2,}(?==\})/, relevance: 0 };
-    FORCED_HIGHLIGHT.contains.splice(FORCED_HIGHLIGHT.contains.indexOf(OPERATOR_TEXT), 0, arrowAtHighlightCloser, signAtHighlightCloser, invalidAtHighlightCloser);
+    const dashAtHighlightCloser = { className: 'literal', begin: /-{2,}(?=[<!=]=?=\})/, relevance: 0 };
+    const invalidAtHighlightCloser = { begin: /(?<![<>=!])[-<>=!]+(?==\})/, relevance: 0 };
+    FORCED_HIGHLIGHT.contains.splice(FORCED_HIGHLIGHT.contains.indexOf(OPERATOR_TEXT), 0, arrowAtHighlightCloser, signAtHighlightCloser, dashAtHighlightCloser, invalidAtHighlightCloser);
 
     /*
      * A fence inside a container (an item, a description, a footnote or a
