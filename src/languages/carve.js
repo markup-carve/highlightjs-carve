@@ -3,7 +3,7 @@
 // Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
 // (highlightjs/carve.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: f450a6577f0a0f8a90bbeebdc5261a1b83d4cd4d
+// Source revision: 1ee2b9ad
 // Upstream package version: 0.2.2
 /** Carve 0.2 highlight.js grammar. */
 
@@ -4531,6 +4531,21 @@ function isolateResumeMatchers(mode) {
             OPAQUE_DESTINATION,
         ];
     }
+
+    // The `=` of a braced highlight's `=}` is a closer, not an operator
+    // neighbor. Claim an arrow at that edge before the whole-run text sink.
+    const arrowAtHighlightCloser = {
+        className: 'literal',
+        begin: /(?:(?<![-<>=!])|(?<=\{=))(?:<--->|<-->|<---|<--|--->|-->|<===>|<==>|<===|<==|===>|==>)(?==\})/,
+        relevance: 0,
+    };
+    const signAtHighlightCloser = {
+        className: 'literal',
+        begin: /(?<!-)(?:(?<![<>=!])|(?<=\{=))(?:!=|<=|>=)(?==\})/,
+        relevance: 0,
+    };
+    const longShaftAtHighlightCloser = { begin: /(?<![-<>=!])-{4,}>?=(?=\})/, relevance: 0 };
+    FORCED_HIGHLIGHT.contains.splice(FORCED_HIGHLIGHT.contains.indexOf(OPERATOR_TEXT), 0, longShaftAtHighlightCloser, arrowAtHighlightCloser, signAtHighlightCloser);
 
     /*
      * A fence inside a container (an item, a description, a footnote or a
