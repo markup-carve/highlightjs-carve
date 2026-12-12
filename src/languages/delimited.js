@@ -3,7 +3,7 @@
 // Vendored verbatim from @markup-carve/carve-grammars (unreleased source)
 // (highlightjs/delimited.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
-// Source revision: 835d39efa43dc51b3ae81e81ff5e0e3d67d53ab6
+// Source revision: 2978a59455c3bf7b5a6a66ae8d01f8ed880d2e7e
 // Upstream package version: 0.2.2
 (function (root, factory) {
     var delimited = factory();
