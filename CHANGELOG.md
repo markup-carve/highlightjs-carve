@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Keep mixed operator runs and smart dashes scoped before adjacent punctuation (#75).
 - Keep exact arrows scoped before another angle bracket (#76).
 
+### Improvements
+
+- Bundle the grammar from the published carve-grammars 0.2.2 package (#77, #78).
+
 ## [0.2.0] - 2026-12-04
 
 Carve highlighting follows Carve 0.2. This release drops the Carve 0.1 grammar.
