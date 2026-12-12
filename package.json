@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "sync": "node scripts/sync.mjs",
-    "test": "node test/carve-inventory.mjs && node test/operator-runs.mjs && node test/pin-drift.mjs"
+    "test": "node test/carve-inventory.mjs && node test/operator-runs.mjs && node test/pin-drift.mjs && node test/carve-only-esm.mjs"
   },
   "keywords": [
     "carve",
