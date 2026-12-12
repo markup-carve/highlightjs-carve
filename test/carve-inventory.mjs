@@ -8,7 +8,7 @@ hljs.registerLanguage('carve', carve)
 // Old spellings are intentional negative cases.
 const cases = [
     ['U-001', 'text\n# Heading\n', [], ['section']],
-    ['U-014', '- first\n+\n> note\n', ['bullet', 'quote'], ['punctuation']],
+    ['C2-B-240', '- first\n+\n> note\n', ['bullet', 'quote', 'punctuation'], []],
     ['U-031', '{.note}\n\nParagraph.\n', ['attr'], []],
     ['U-032', '{.a\n .b}\nParagraph.\n', [], ['attr']],
     ['U-044', 'para\n\n---\n\n___\n', [], ['meta']],

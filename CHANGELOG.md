@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+### Fixes
+
+- Highlight the exact Carve 0.2.1 arrows and comparison signs with the updated upstream grammar.
+
 ## [0.2.0] - 2026-12-04
 
 Carve highlighting follows Carve 0.2. This release drops the Carve 0.1 grammar.
