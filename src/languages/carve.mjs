@@ -1,1 +1,2 @@
-export { default } from '@markup-carve/carve-grammars/highlightjs/carve.mjs'
+/** ESM entry for the vendored Carve highlight.js language definition. */
+export { default } from '../index.js'
