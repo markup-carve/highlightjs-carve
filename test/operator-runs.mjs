@@ -29,4 +29,10 @@ for (const [source, expected] of [
 ]) {
     assert.ok(hljs.highlight(source, { language: 'carve' }).value.includes(expected), source)
 }
-console.log('20 exact operator runs and exclusions plus 10 closer cases passed')
+for (const [source, run] of [
+    ['a >-- b', '--'], ['a=-- b', '--'], ['a >---- b', '----'], ['a <---- b', '----'],
+]) {
+    const html = hljs.highlight(source, { language: 'carve' }).value
+    assert.ok(html.includes(`<span class="hljs-literal">${run}</span>`), source)
+}
+console.log('20 exact operator runs and exclusions plus 10 closer cases plus 4 dash cases passed')
