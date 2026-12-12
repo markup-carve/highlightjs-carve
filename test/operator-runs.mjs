@@ -16,4 +16,8 @@ for (const run of ['-->', '<--', '<-->', '--->', '<---', '<--->', '==>', '<==', 
 for (const run of ['<->', '<=>', '!==', '<====>', '<---->']) {
     assert.deepEqual(operators(run), [], run)
 }
-console.log('20 exact operator runs and exclusions passed')
+for (const source of ['{=a -->=} tail', '{=x<=>=} tail', '{=x----=} tail', '{-x--} tail', '{-x<->-} tail']) {
+    const html = hljs.highlight(source, { language: 'carve' }).value
+    assert.match(html, /<\/span> tail$/, source)
+}
+console.log('20 exact operator runs and exclusions plus 5 closer cases passed')
