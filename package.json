@@ -46,12 +46,10 @@
     "highlight.js": "^11"
   },
   "devDependencies": {
+    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#6aa1d4ada214239b1a691548ae43a895a0884867",
     "highlight.js": "^11.11.1"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "dependencies": {
-    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#6aa1d4ada214239b1a691548ae43a895a0884867"
   }
 }
