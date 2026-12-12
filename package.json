@@ -1,6 +1,6 @@
 {
   "name": "highlightjs-carve",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Carve markup language definition for highlight.js",
   "type": "module",
   "main": "src/index.js",
@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "sync": "node scripts/sync.mjs",
-    "test": "node test/carve-inventory.mjs && node test/pin-drift.mjs"
+    "test": "node test/carve-inventory.mjs && node test/operator-runs.mjs && node test/pin-drift.mjs"
   },
   "keywords": [
     "carve",
@@ -52,6 +52,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@markup-carve/carve-grammars": "0.2.1"
+    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#f450a6577f0a0f8a90bbeebdc5261a1b83d4cd4d"
   }
 }
