@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT.
 //
-// Vendored verbatim from @markup-carve/carve-grammars@0.2.5
+// Vendored with operator fixes from @markup-carve/carve-grammars@0.2.5
 // (highlightjs/carve.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
 /** Carve 0.2 highlight.js grammar. */
@@ -2143,10 +2143,10 @@ function isolateResumeMatchers(mode) {
 
     // C2-I-115 and C2-I-117: exact arrow and comparison runs only. The
     // boundary guards keep longer operators as text, including their equals.
-    const OPERATOR_TEXT = { begin: /(?:(?<![-<>=!{])|(?=<-{4,}))(?!!(?=[-<>=])(?!-{4,}>))(?!(?<=\\)<-{2,})(?!<={4,}-{2,})(?=[-<>=!]*[<>=!])(?![-<>=!]*?(?:(?<!-)(?:--->|-->)|(?<!=)(?:===>|==>)|(?:<--->|<-->|<---|<--|<===>|<==>|<===|<==)(?!(?<=-)-)(?!(?<==)=)))(?!-{2,}=)(?!-{2,}=\})(?![>=!]-{2,}(?![-<>=!]))(?!(?![-<>=!]*?-{4,}>)(?:[-<>=!]*?(?:(?<![<>=!])|(?<=\{=))(?:!=|<=|>=)(?![<>=!])))(?!(?:<--->|<-->|<---|<--|--->|-->|<===>|<==>|<===|<==|===>|==>)(?!(?<=-)-)(?!(?<==)=)(?!=\}))(?!-{2,}(?!-)(?!>))[-<>=!]{2,}/, relevance: 0 };
+    const OPERATOR_TEXT = { begin: /(?:(?<![-<>=!{])|(?=<-{4,}))(?!!(?=[-<>=])(?!-{4,}>))(?!(?<=\\)<-{2,})(?!<={4,}-{2,})(?=[-<>=!]*[<>=!])(?![-<>=!]*?(?:(?<!-)(?:--->|-->)|(?<!=)(?:===>|==>)|(?:<--->|<-->|<---|<--|<===>|<==>|<===|<==)(?!(?<=-)-)(?!(?<==)=)))(?!-{2,}=)(?!-{2,}=\})(?![>=!]-{2,}(?![-<>=!]))(?!(?:[-<>=!]*?(?!(?<=----)>)(?:(?<![<>=!])|(?<=\{=))(?:!=|<=|>=)(?![<>=!])))(?!(?:<--->|<-->|<---|<--|--->|-->|<===>|<==>|<===|<==|===>|==>)(?!(?<=-)-)(?!(?<==)=)(?!=\}))(?!-{2,}(?!-)(?!>))[-<>=!]{2,}/, relevance: 0 };
     const OPERATOR_TEXT_STRONG = { ...OPERATOR_TEXT, begin: new RegExp('(?!(?:-{4,}|={4,})>-{2,}(?=\\}))' + OPERATOR_TEXT.begin.source) };
     const DELETE_ARROW_EDGE = '(?:(?:(?<!-)(?:--->|-->)|(?<!=)(?:===>|==>)|(?:<--->|<-->|<===>|<==>))(?=(?:[<>!=]{0,2}|-)-\\})|(?:<---|<--)(?=[<>!=]{0,2}-\\})|(?:<===|<==)(?!(?<==)=)(?=(?:[<>!=]{0,2}|-)-\\}))';
-    const DELETE_OPERATOR_PREFIX = { begin: new RegExp('(?<![-<>=!])(?!<--->|<-->|<---|<--|<===>|<==>|<===|<==|--->|-->|===>|==>)[<>=!]{1,2}?(?=' + DELETE_ARROW_EDGE + ')'), relevance: 0 };
+    const DELETE_OPERATOR_PREFIX = { begin: new RegExp('(?<![-<>=!])(?!<--->|<-->|<---|<--|<===>|<==>|<===|<==|--->|-->|===>|==>)(?!(?:!=|<=|>=)(?![<>=!]))[<>=!]{1,2}?(?=' + DELETE_ARROW_EDGE + ')'), relevance: 0 };
     const DELETE_INVALID_OPERATOR = /(?<![-<>=!])(?![-<>=!]*?(?:(?<!-)(?:--->|-->)|(?<!=)(?:===>|==>)|(?:<--->|<-->|<---|<--|<===>|<==>|<===|<==)(?!(?<=-)-(?!\}))(?!(?<==)=))(?=-\}))(?!(?:[-<>=!]*?(?:!=|<=|>=)(?![<>=!])[-<>=!]*-\}))(?!--)[-<>=!]{2,}(?=-\})/;
     const DELETE_INVALID_AT_EDGE = { begin: new RegExp('(?![-<>=!]*?' + DELETE_ARROW_EDGE + ')' + DELETE_INVALID_OPERATOR.source), relevance: 0 };
     const OPERATOR_TEXT_DELETE = { ...OPERATOR_TEXT, begin: new RegExp(OPERATOR_TEXT.begin.source
@@ -4638,6 +4638,22 @@ function isolateResumeMatchers(mode) {
         arrowAtHighlightCloser, leftEqualArrowAtHighlightCloser, signAtHighlightCloser,
         ...dashRunAtHighlightCloser, dashAtHighlightCloser,
         longArrowTextAtHighlightCloser, invalidAtHighlightCloser, terminalOperatorText, operatorTextAtHighlightCloser);
+
+    FORCED_HIGHLIGHT.contains.unshift({
+        begin: [/(?<![-<>=!])(?:-{4,}|={4,})>/, /-{2,}/, /(?:!=|<=|>=)(?==\})/],
+        beginScope: { 2: 'literal', 3: 'literal' },
+        relevance: 0,
+    });
+    for (const [span, delimiter, text] of [
+        [FORCED_HIGHLIGHT, '=', operatorTextAtHighlightCloser],
+        [DELETE, '-', OPERATOR_TEXT_DELETE],
+    ]) {
+        span.contains = span.contains.map((rule) => {
+            if (rule !== text && rule !== TYPOGRAPHY) return rule;
+            const begin = new RegExp('(?:' + rule.begin.source + ')(?!(?<=' + delimiter + ')\\})');
+            return { ...rule, begin };
+        });
+    }
 
     /*
      * A fence inside a container (an item, a description, a footnote or a

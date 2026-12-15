@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Keep `<----` plain and highlight comparisons immediately after arrows, as in `-->!=` (#79).
 - Highlight dashes after an overlong arrow shaft, as in `---->--` (#79).
+- Keep deletion and highlight spans from coloring trailing text after adjacent operators (#79).
 
 ### Improvements
 
