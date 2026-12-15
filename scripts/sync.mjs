@@ -8,7 +8,7 @@
  *
  * A re-export cannot serve that - a CDN cannot resolve the bare specifier a
  * re-export would contain. The upstream file is already dependency-free UMD, so
- * a verbatim copy is the whole build.
+ * the build copies it with version-specific fixes below.
  *
  * WHY A COPY IS SAFE HERE. It is generated, never edited, and the inventory test checks the public grammar after sync.
  * So the copy cannot silently fall behind the dependency: the only way to change
@@ -55,24 +55,62 @@ export function upstreamVersion() {
     return JSON.parse(readFileSync(join(grammarsDir(), 'package.json'), 'utf8')).version
 }
 
-/** The vendored file: a provenance header plus the upstream definition verbatim. */
+// Keep independent comparisons on either side of a refused shaft and before a deletion arrow.
+function adaptOperators(source) {
+    const replacements = [
+        ['(?![-<>=!]*?-{4,}>)(?:[-<>=!]*?', '(?:[-<>=!]*?(?!(?<=----)>)'],
+        ["[<>=!]{1,2}?(?=' + DELETE_ARROW_EDGE", "(?!(?:!=|<=|>=)(?![<>=!]))[<>=!]{1,2}?(?=' + DELETE_ARROW_EDGE"],
+    ]
+    for (const [pattern, replacement] of replacements) {
+        if (!source.includes(pattern)) throw new Error('Missing operator rule: ' + pattern)
+        source = source.replace(pattern, replacement)
+    }
+    return protectClosers(source)
+}
+
+// In 0.2.5 a greedy operator can consume the delimiter that starts a span closer.
+// Constrain only the two affected contexts. Other spans can use either character.
+function protectClosers(source) {
+    const anchor = 'longArrowTextAtHighlightCloser, invalidAtHighlightCloser, terminalOperatorText, operatorTextAtHighlightCloser);'
+    if (!source.includes(anchor)) throw new Error('Missing highlight closer rules')
+    return source.replace(anchor, () => anchor + String.raw`
+
+    FORCED_HIGHLIGHT.contains.unshift({
+        begin: [/(?<![-<>=!])(?:-{4,}|={4,})>/, /-{2,}/, /(?:!=|<=|>=)(?==\})/],
+        beginScope: { 2: 'literal', 3: 'literal' },
+        relevance: 0,
+    });
+    for (const [span, delimiter, text] of [
+        [FORCED_HIGHLIGHT, '=', operatorTextAtHighlightCloser],
+        [DELETE, '-', OPERATOR_TEXT_DELETE],
+    ]) {
+        span.contains = span.contains.map((rule) => {
+            if (rule !== text && rule !== TYPOGRAPHY) return rule;
+            const begin = new RegExp('(?:' + rule.begin.source + ')(?!(?<=' + delimiter + ')\\})');
+            return { ...rule, begin };
+        });
+    }`)
+}
+
+/** The vendored file: a provenance header plus the generated grammar. */
 export function render(source = readFileSync(grammarFile(), 'utf8'), version = upstreamVersion(), file = 'carve.js') {
     const dependency = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
         .dependencies?.['@markup-carve/carve-grammars']
         ?? JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
             .devDependencies['@markup-carve/carve-grammars']
     const revision = dependency.match(/#([a-f0-9]{8,40})$/)?.[1]
+    const adapt = version === '0.2.5' && file === 'carve.js'
     const header = [
         '// GENERATED FILE - DO NOT EDIT.',
         '//',
-        '// Vendored verbatim from @markup-carve/carve-grammars'
+        ('// Vendored ' + (adapt ? 'with operator fixes' : 'verbatim') + ' from @markup-carve/carve-grammars')
             + (revision ? ' (unreleased source)' : '@' + version),
         '// (highlightjs/' + file + ') by scripts/sync.mjs. Edit the definition there,',
         '// release carve-grammars, then run: npm run sync',
         ...(revision ? ['// Source revision: ' + revision, '// Upstream package version: ' + version] : []),
         '',
     ].join('\n')
-    return header + source
+    return header + (adapt ? adaptOperators(source) : source)
 }
 
 export function target(file) {

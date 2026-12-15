@@ -30,7 +30,7 @@ for (const [source, expected] of [
     assert.ok(hljs.highlight(source, { language: 'carve' }).value.includes(expected), source)
 }
 for (const [source, run] of [
-    ['a >-- b', '--'], ['a=-- b', '--'], ['a >---- b', '----'], ['a <---- b', '----'],
+    ['a >-- b', '--'], ['a=-- b', '--'], ['a >---- b', '----'],
     ['a -->> b', '-->'], ['a -->< b', '-->'], ['a <==< b', '<=='],
     ['a --< b', '--'], ['a -->- b', '-->'], ['a --! b', '--'],
     ['a--=b', '--'], ['a---=b', '---'], ['a-->!b', '-->'], ['a!-->b', '-->'], ['a<--!b', '<--'],
@@ -42,5 +42,6 @@ for (const source of ['>no space\n+', '-\titem\n+']) {
     const html = hljs.highlight(source, { language: 'carve' }).value
     assert.ok(!html.includes('<span class="hljs-punctuation">+</span>'), source)
 }
+assert.deepEqual(operators('<----'), [], 'C2-I-115, CC-8092: a long left shaft stays plain')
 assert.deepEqual(operators('-------->'), [], 'long invalid shaft stays plain')
 console.log('20 exact operator runs and exclusions plus 10 closer cases plus 15 dash and arrow cases and 2 invalid plus hosts passed')
