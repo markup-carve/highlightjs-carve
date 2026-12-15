@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-15
+
+### Fixes
+
+- Keep `<----` plain and highlight comparisons immediately after arrows, as in `-->!=` (#79).
+- Highlight dashes after an overlong arrow shaft, as in `---->--` (#79).
+
+### Improvements
+
+- Bundle carve-grammars 0.2.5, built on Carve 0.2.2 (#79).
+
 ## [0.2.1] - 2026-12-12
 
 ### Fixes
