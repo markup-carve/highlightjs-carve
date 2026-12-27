@@ -16,8 +16,12 @@
  * also works as a classic `<script>` after highlight.js, where it registers
  * itself against the global `hljs`. This shim runs it for that side effect and
  * re-exports the factory.
+ *
+ * With a global `hljs`, `csv` and `tsv` are registered too, unless the
+ * application already has a language under that name.
  */
 import './languages/carve.js'
+import { restoreRegistered } from './keep-registered.js'
 import './languages/delimited.js'
 
 /** @type {(hljs?: object) => object} */
@@ -27,3 +31,5 @@ export default carve
 
 /** @type {{ csv: (hljs?: object) => object, tsv: (hljs?: object) => object }} */
 export const { csv, tsv } = globalThis.carveHljsDelimited
+
+restoreRegistered()
