@@ -81,7 +81,7 @@ function protectClosers(source) {
         relevance: 0,
     }, {
         className: 'literal',
-        begin: /(?<=(?:(?<!-)-{2,3}|(?<!=)={2,3})>|--|<==)(?:!=|<=|>=)(?==\})/,
+        begin: /(?<=(?:\{=|[^-<>=!\\{])(?:<?(?:-{2,3}|={2,3})>|<?-{2,}(?!>)|<={2,3}))(?:!=|<=|>=)(?==\})/,
         relevance: 0,
     });
     for (const [span, delimiter, text] of [
