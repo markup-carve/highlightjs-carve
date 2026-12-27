@@ -12,8 +12,14 @@ function check(source, expected) {
     assert.deepEqual(literals, expected, source)
 }
 
-check('{=x--><==}', ['-->'])
-check('{=x--<==}', ['--'])
+for (const run of ['--', '---', '-->', '--->', '<--', '<-->', '==>', '===>', '<==', '<===']) {
+    for (const sign of run.endsWith('>') ? ['!=', '<=', '>='] : ['!=', '<=']) {
+        check(`{=x${run}${sign}=}`, [run, sign])
+    }
+}
+check('{===>!==}', ['==>', '!='])
+check('{==>!==}', [])
+for (const text of ['x\\-->!=', 'x\\==>!=', 'x\\<==!=']) check(`{=${text}=}`, [])
 for (const sign of ['!=', '<=', '>=']) {
     check(`{-x${sign}-->-}`, [sign, '-->'])
     check(`{-x${sign}--->-}`, [sign, '--->'])

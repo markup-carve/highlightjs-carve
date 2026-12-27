@@ -4643,6 +4643,10 @@ function isolateResumeMatchers(mode) {
         begin: [/(?<![-<>=!])(?:-{4,}|={4,})>/, /-{2,}/, /(?:!=|<=|>=)(?==\})/],
         beginScope: { 2: 'literal', 3: 'literal' },
         relevance: 0,
+    }, {
+        className: 'literal',
+        begin: /(?<=(?:\{=|[^-<>=!\\{])(?:<?(?:-{2,3}|={2,3})>|<?-{2,}(?!>)|<={2,3}))(?:!=|<=|>=)(?==\})/,
+        relevance: 0,
     });
     for (const [span, delimiter, text] of [
         [FORCED_HIGHLIGHT, '=', operatorTextAtHighlightCloser],
