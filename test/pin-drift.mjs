@@ -12,4 +12,8 @@ for (const file of FILES) {
         render(readFileSync(upstreamFile(file), 'utf8'), upstreamVersion(), file),
         `src/languages/${file} differs from the pinned carve-grammars source`)
 }
+const source = readFileSync(upstreamFile('carve.js'), 'utf8')
+for (const rule of ['OPERATOR_TEXT_DELETE', 'TYPOGRAPHY']) {
+    assert.throws(() => render(source.replaceAll(rule, 'RENAMED')), new RegExp(`Missing operator rule: ${rule}$`))
+}
 console.log(`${FILES.length} pinned grammar files match carve-grammars`)

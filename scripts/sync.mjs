@@ -74,6 +74,9 @@ function adaptOperators(source) {
 function protectClosers(source) {
     const anchor = 'longArrowTextAtHighlightCloser, invalidAtHighlightCloser, terminalOperatorText, operatorTextAtHighlightCloser);'
     if (!source.includes(anchor)) throw new Error('Missing highlight closer rules')
+    for (const rule of ['FORCED_HIGHLIGHT', 'DELETE', 'OPERATOR_TEXT_DELETE', 'TYPOGRAPHY', 'operatorTextAtHighlightCloser']) {
+        if (!source.includes(`const ${rule} = `)) throw new Error('Missing operator rule: ' + rule)
+    }
     return source.replace(anchor, () => anchor + String.raw`
 
     FORCED_HIGHLIGHT.contains.unshift({
