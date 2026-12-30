@@ -25,7 +25,7 @@ const source = '# Heading /italic/'
 const { value } = hljs.highlight(source, { language: 'carve' })
 ```
 
-The root entry and `carve.mjs` expose the Carve 0.2 definition. The `carve.js` UMD entry supports classic scripts. Register the package's `csv` and `tsv` exports to color delimited fence bodies. The grammar comes from the `@markup-carve/carve-grammars` dependency in `package.json`.
+The root entry and `carve.mjs` expose the Carve 0.2 definition. The `carve.js` UMD entry supports classic scripts and `require('highlightjs-carve/carve.js')`. Register the package's `csv` and `tsv` exports to color delimited fence bodies. The grammar comes from the `@markup-carve/carve-grammars` dependency in `package.json`.
 
 ## Documentation
 

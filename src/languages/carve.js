@@ -4640,6 +4640,9 @@ function isolateResumeMatchers(mode) {
         longArrowTextAtHighlightCloser, invalidAtHighlightCloser, terminalOperatorText, operatorTextAtHighlightCloser);
 
     FORCED_HIGHLIGHT.contains.unshift({
+        begin: /(?:(?<=\{=)=>(?:!=|<=|>=)|<->=)(?==\})/,
+        relevance: 0,
+    }, {
         begin: [/(?<![-<>=!])(?:-{4,}|={4,})>/, /-{2,}/, /(?:!=|<=|>=)(?==\})/],
         beginScope: { 2: 'literal', 3: 'literal' },
         relevance: 0,
