@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-30
+
+### Fixes
+
+- Return the language definition from `require('highlightjs-carve/carve.js')` and `require('highlightjs-carve/delimited.js')`, which gave an empty object (#82).
+- Keep the application's own `csv` and `tsv` languages when the root entry is imported while a global `hljs` exists (#80).
+- Highlight a comparison between an arrow or dash run and the end of a highlight, as in `{=x--><==}` (#81).
+
 ## [0.2.2] - 2026-12-15
 
 ### Fixes
