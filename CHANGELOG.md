@@ -13,6 +13,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Return the language definition from `require('highlightjs-carve/carve.js')` and `require('highlightjs-carve/delimited.js')`, which gave an empty object (#82).
 - Keep the application's own `csv` and `tsv` languages when the root entry is imported while a global `hljs` exists (#80).
 - Highlight a comparison between an arrow or dash run and the end of a highlight, as in `{=x--><==}` (#81).
+- Color dashes between other operator characters, as in `a >--< b` and `a <!-- b` (#83).
+- Color unclosed code fences in list items as code, and table borders in block quotes (#83).
+- Stop marking `<` in the first column of a table as a merged cell (#83).
+
+### Improvements
+
+- Color the attributes of code fences, divs and table cells. A fence with attributes now colors its code in the fence's language (#83).
+- Highlight the first document about twice as fast, and long runs of spaces without a slowdown (#83).
+- Bundle carve-grammars 0.2.10, tested against Carve 0.2.4 (#83).
 
 ## [0.2.2] - 2026-12-15
 
