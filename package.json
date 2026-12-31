@@ -46,7 +46,7 @@
     "highlight.js": "^11"
   },
   "devDependencies": {
-    "@markup-carve/carve-grammars": "0.2.10",
+    "@markup-carve/carve-grammars": "0.2.11",
     "highlight.js": "^11.11.1"
   },
   "publishConfig": {

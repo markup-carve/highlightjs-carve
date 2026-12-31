@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT.
 //
-// Vendored verbatim from @markup-carve/carve-grammars@0.2.10
+// Vendored verbatim from @markup-carve/carve-grammars@0.2.11
 // (highlightjs/delimited.js) by scripts/sync.mjs. Edit the definition there,
 // release carve-grammars, then run: npm run sync
 (function (root, factory) {
@@ -35,6 +35,7 @@
             var definition = {
                 name: name,
                 aliases: [name.toLowerCase()],
+                headerRows: undefined,
                 contains: [
                     {
                         // A fence body starts at the opener's line end.

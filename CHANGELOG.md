@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.3] - 2026-12-30
+## [0.2.3] - 2026-12-31
 
 ### Fixes
 
@@ -21,7 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Color the attributes of code fences, divs and table cells. A fence with attributes now colors its code in the fence's language (#83).
 - Highlight the first document about twice as fast, and long runs of spaces without a slowdown (#83).
-- Bundle carve-grammars 0.2.10, tested against Carve 0.2.4 (#83).
+- Color list markers, headings and code fences below footnotes, descriptions, quotes and captions as the engine reads them (#83).
+- Bundle carve-grammars 0.2.11, tested against Carve 0.2.5 (#83).
 
 ## [0.2.2] - 2026-12-15
 
